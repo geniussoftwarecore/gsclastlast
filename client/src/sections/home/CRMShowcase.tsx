@@ -4,40 +4,112 @@ import { useLanguage } from "@/i18n/lang";
 import { useTranslation } from "@/hooks/useTranslation";
 import { cn } from "@/lib/utils";
 import { 
-  Users, 
-  TrendingUp, 
-  Headphones, 
-  ExternalLink,
+  TrendingUp,
+  Users,
+  DollarSign,
+  Heart,
   BarChart3,
-  UserCheck,
-  MessageSquare
+  Zap,
+  Cloud,
+  Shield,
+  Cog,
+  Headphones,
+  Play,
+  ExternalLink
 } from "lucide-react";
+import { useState } from "react";
 
 export function CRMShowcase() {
   const { dir } = useLanguage();
   const { t } = useTranslation();
+  const [activeTab, setActiveTab] = useState('crm');
 
-  // Define CRM cards with language support
-  const crmCards = [
+  // Statistics cards (top row)
+  const statsCards = [
     {
-      title: dir === 'rtl' ? "الكيانات الأساسية" : "Core Entities"
+      icon: TrendingUp,
+      value: '+100%',
+      label: dir === 'rtl' ? 'معدل النمو' : 'Growth Rate',
+      color: 'from-orange-500 to-orange-600',
+      bgColor: 'bg-orange-500'
     },
     {
-      title: dir === 'rtl' ? "مسار المبيعات" : "Sales Pipeline"
+      icon: BarChart3,
+      value: '+85%',
+      label: dir === 'rtl' ? 'نمو حجم العمليات' : 'Operations Growth',
+      color: 'from-purple-500 to-purple-600',
+      bgColor: 'bg-purple-500'
     },
     {
-      title: dir === 'rtl' ? "التذاكر والدعم" : "Tickets & Support"
+      icon: DollarSign,
+      value: '50%',
+      label: dir === 'rtl' ? 'نمو في الإيرادات' : 'Revenue Growth',
+      color: 'from-blue-500 to-blue-600',
+      bgColor: 'bg-blue-500'
+    },
+    {
+      icon: Heart,
+      value: '70%',
+      label: dir === 'rtl' ? 'رضا العملاء' : 'Customer Satisfaction',
+      color: 'from-green-500 to-green-600',
+      bgColor: 'bg-green-500'
     }
   ];
-  const icons = [Users, TrendingUp, Headphones];
-  const colors = [
-    'from-blue-500 to-blue-600',
-    'from-green-500 to-green-600', 
-    'from-purple-500 to-purple-600'
+
+  // Feature cards (bottom grid)
+  const featureCards = [
+    {
+      icon: BarChart3,
+      title: dir === 'rtl' ? 'تقارير تفاعلية متقدمة' : 'Advanced Interactive Reports',
+      description: dir === 'rtl' ? 'رؤى شاملة لأداء عملك بتقارير مرئية تفاعلية' : 'Comprehensive insights with interactive visual reports',
+      color: 'from-pink-500 to-pink-600',
+      bgColor: 'bg-pink-500'
+    },
+    {
+      icon: Zap,
+      title: dir === 'rtl' ? 'تكامل سريع وبيانات سلسة' : 'Fast Integration & Seamless Data',
+      description: dir === 'rtl' ? 'اتصال سريع بأنظمتك الحالية وتبادل البيانات بسلاسة' : 'Quick connection with existing systems and smooth data exchange',
+      color: 'from-green-500 to-green-600',
+      bgColor: 'bg-green-500'
+    },
+    {
+      icon: Cloud,
+      title: dir === 'rtl' ? 'قواعد السحابة الذكية' : 'Smart Cloud Database',
+      description: dir === 'rtl' ? 'تخزين آمن ووصول سريع لبياناتك من أي مكان' : 'Secure storage and fast access to your data from anywhere',
+      color: 'from-blue-500 to-blue-600',
+      bgColor: 'bg-blue-500'
+    },
+    {
+      icon: Shield,
+      title: dir === 'rtl' ? 'أمان بيانات متقدم' : 'Advanced Data Security',
+      description: dir === 'rtl' ? 'حماية قوية لبياناتك مع أعلى معايير الأمان والخصوصية' : 'Strong protection with highest security and privacy standards',
+      color: 'from-purple-500 to-purple-600',
+      bgColor: 'bg-purple-500'
+    },
+    {
+      icon: Cog,
+      title: dir === 'rtl' ? 'أتمتة سير العمل' : 'Workflow Automation',
+      description: dir === 'rtl' ? 'أتمتة المهام المتكررة وتوفير الوقت والجهد' : 'Automate repetitive tasks and save time and effort',
+      color: 'from-orange-500 to-orange-600',
+      bgColor: 'bg-orange-500'
+    },
+    {
+      icon: Headphones,
+      title: dir === 'rtl' ? 'دعم فني متواصل' : 'Continuous Technical Support',
+      description: dir === 'rtl' ? 'فريق دعم متخصص متاح على مدار الساعة لمساعدتك' : 'Specialized support team available 24/7 to help you',
+      color: 'from-orange-600 to-orange-700',
+      bgColor: 'bg-orange-600'
+    }
+  ];
+
+  const tabs = [
+    { id: 'crm', label: dir === 'rtl' ? 'نظام CRM' : 'CRM System' },
+    { id: 'erp', label: dir === 'rtl' ? 'نظام ERP' : 'ERP System' },
+    { id: 'support', label: dir === 'rtl' ? 'الدعم الفني' : 'Technical Support' }
   ];
 
   return (
-    <section className="py-20 bg-brand-text-primary relative overflow-hidden">
+    <section className="py-20 bg-gradient-to-br from-[#2d4a7c] via-[#3d5a8c] to-[#4d6a9c] relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-0 left-0 w-full h-full">
@@ -55,12 +127,23 @@ export function CRMShowcase() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-4xl mx-auto mb-12"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
+          <motion.div
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm text-white/80 mb-6"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <Users className="w-4 h-4" />
+            {dir === 'rtl' ? 'نظام إدارة متكامل' : 'Integrated Management System'}
+          </motion.div>
+
           <motion.h2
             className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6"
             initial={{ opacity: 0, y: 30 }}
@@ -68,136 +151,149 @@ export function CRMShowcase() {
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            {t('crm.title')}
+            {dir === 'rtl' 
+              ? 'نظام إدارة العملاء الذي نسرّع نمو أعمالك'
+              : 'The CRM System That Accelerates Your Business Growth'
+            }
           </motion.h2>
           <motion.p
-            className="text-lg text-gray-300"
+            className="text-lg text-white/80"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             viewport={{ once: true }}
           >
             {dir === 'rtl' 
-              ? 'نظام شامل لإدارة العملاء والمبيعات والدعم الفني'
-              : 'Comprehensive system for customer, sales, and support management'
+              ? 'حلول شاملة لإدارة أعمالك ومعلوماتك وعملائك، مع أفضل المعايير التقنية'
+              : 'Comprehensive solutions for managing your business, data, and customers with the best technical standards'
             }
           </motion.p>
         </motion.div>
 
-        {/* CRM Cards */}
-        <div className="grid md:grid-cols-3 gap-8 mb-12">
-          {crmCards.map((card, index) => {
-            const IconComponent = icons[index];
-            const colorClass = colors[index];
-            
+        {/* Statistics Cards (Top Row) */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
+          {statsCards.map((stat, index) => {
+            const IconComponent = stat.icon;
             return (
               <motion.div
                 key={index}
-                className="group relative bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 hover:border-white/40 transition-all duration-500 overflow-hidden"
-                initial={{ opacity: 0, y: 50 }}
+                className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 overflow-hidden group hover:bg-white/15 transition-all duration-300"
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                data-testid={`crm-card-${index}`}
+                data-testid={`stat-card-${index}`}
               >
-                {/* Background Gradient */}
-                <motion.div
-                  className={cn(
-                    "absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-20 transition-opacity duration-500",
-                    colorClass
-                  )}
-                  initial={false}
-                />
-
-                {/* Icon */}
-                <motion.div
-                  className="relative z-10 mb-6"
-                  whileHover={{ scale: 1.1, rotate: 10 }}
-                  transition={{ duration: 0.3 }}
-                >
+                <div className="relative z-10 flex flex-col items-center text-center">
                   <div className={cn(
-                    "w-16 h-16 bg-gradient-to-br rounded-2xl flex items-center justify-center mb-4 group-hover:shadow-lg transition-shadow duration-300",
-                    colorClass
+                    "w-12 h-12 rounded-xl flex items-center justify-center mb-4",
+                    stat.bgColor
                   )}>
-                    <IconComponent className="w-8 h-8 text-white" />
+                    <IconComponent className="w-6 h-6 text-white" />
                   </div>
-                </motion.div>
-
-                {/* Content */}
-                <div className="relative z-10">
-                  <h3 className="text-xl font-bold text-white mb-4 group-hover:text-gray-100 transition-colors duration-300">
-                    {card.title}
-                  </h3>
-                  
-                  {/* Feature Indicators */}
-                  <div className="space-y-2">
-                    {index === 0 && (
-                      <>
-                        <div className="flex items-center gap-2 text-gray-300 text-sm">
-                          <UserCheck className="w-4 h-4" />
-                          <span>{dir === 'rtl' ? 'إدارة العملاء' : 'Customer Management'}</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-gray-300 text-sm">
-                          <BarChart3 className="w-4 h-4" />
-                          <span>{dir === 'rtl' ? 'التقارير المتقدمة' : 'Advanced Reports'}</span>
-                        </div>
-                      </>
-                    )}
-                    {index === 1 && (
-                      <>
-                        <div className="flex items-center gap-2 text-gray-300 text-sm">
-                          <TrendingUp className="w-4 h-4" />
-                          <span>{dir === 'rtl' ? 'تتبع المبيعات' : 'Sales Tracking'}</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-gray-300 text-sm">
-                          <BarChart3 className="w-4 h-4" />
-                          <span>{dir === 'rtl' ? 'مؤشرات الأداء' : 'Performance Metrics'}</span>
-                        </div>
-                      </>
-                    )}
-                    {index === 2 && (
-                      <>
-                        <div className="flex items-center gap-2 text-gray-300 text-sm">
-                          <MessageSquare className="w-4 h-4" />
-                          <span>{dir === 'rtl' ? 'إدارة التذاكر' : 'Ticket Management'}</span>
-                        </div>
-                        <div className="flex items-center gap-2 text-gray-300 text-sm">
-                          <Headphones className="w-4 h-4" />
-                          <span>{dir === 'rtl' ? 'دعم العملاء' : 'Customer Support'}</span>
-                        </div>
-                      </>
-                    )}
-                  </div>
+                  <div className="text-3xl font-bold text-white mb-2">{stat.value}</div>
+                  <div className="text-sm text-white/70">{stat.label}</div>
                 </div>
-
-                {/* Decorative Elements */}
-                <motion.div
-                  className="absolute top-4 right-4 w-2 h-2 bg-white rounded-full opacity-0 group-hover:opacity-60"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  transition={{ duration: 0.3, delay: 0.5 }}
-                />
               </motion.div>
             );
           })}
         </div>
 
-        {/* Open Demo Button */}
+        {/* Tab Navigation */}
         <motion.div
-          className="text-center"
+          className="flex justify-center gap-3 mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          viewport={{ once: true }}
+        >
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={cn(
+                "px-6 py-2 rounded-full text-sm font-medium transition-all duration-300",
+                activeTab === tab.id
+                  ? "bg-white text-[#2d4a7c]"
+                  : "bg-white/10 text-white hover:bg-white/20"
+              )}
+              data-testid={`tab-${tab.id}`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </motion.div>
+
+        {/* Feature Cards Grid (Bottom Section) */}
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
+          {featureCards.map((feature, index) => {
+            const IconComponent = feature.icon;
+            return (
+              <motion.div
+                key={index}
+                className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 hover:border-white/40 transition-all duration-500 overflow-hidden group"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
+                viewport={{ once: true }}
+                whileHover={{ y: -8 }}
+                data-testid={`feature-card-${index}`}
+              >
+                {/* Icon */}
+                <div className="relative z-10 mb-4">
+                  <div className={cn(
+                    "w-14 h-14 rounded-xl flex items-center justify-center",
+                    feature.bgColor
+                  )}>
+                    <IconComponent className="w-7 h-7 text-white" />
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="relative z-10">
+                  <h3 className="text-lg font-bold text-white mb-2">
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm text-white/70 leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* CTA Buttons */}
+        <motion.div
+          className="flex flex-wrap justify-center gap-4"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
           viewport={{ once: true }}
         >
           <Button
             size="lg"
-            className="bg-gradient-to-r from-primary to-primary-dark hover:from-primary-dark hover:to-primary text-white px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group"
-            data-testid="open-crm-demo"
+            className="bg-white text-[#2d4a7c] hover:bg-white/90 px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group"
+            data-testid="crm-primary-cta"
           >
-            <ExternalLink className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-            {t('crm.openDemo')}
+            <Play className={cn(
+              "w-5 h-5 group-hover:scale-110 transition-transform",
+              dir === 'rtl' ? 'ml-2' : 'mr-2'
+            )} />
+            {dir === 'rtl' ? 'ابدأ تجربتك المجانية' : 'Start Free Trial'}
+          </Button>
+          
+          <Button
+            size="lg"
+            variant="outline"
+            className="border-2 border-white text-white hover:bg-white/10 px-8 py-4 rounded-xl transition-all duration-300 group backdrop-blur-sm"
+            data-testid="crm-secondary-cta"
+          >
+            <ExternalLink className={cn(
+              "w-5 h-5 group-hover:scale-110 transition-transform",
+              dir === 'rtl' ? 'ml-2' : 'mr-2'
+            )} />
+            {dir === 'rtl' ? 'تواصل معنا' : 'Contact Us'}
           </Button>
         </motion.div>
       </div>
