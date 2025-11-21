@@ -207,20 +207,43 @@ export function CRMShowcase() {
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
         >
-          {tabs.map((tab) => (
-            <button
+          {tabs.map((tab, tabIndex) => (
+            <motion.button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "px-6 py-2 rounded-full text-sm font-medium transition-all duration-300",
+                "relative px-8 py-3 rounded-full text-sm font-bold transition-all duration-300 overflow-hidden",
                 activeTab === tab.id
-                  ? "bg-white text-[#2d4a7c]"
-                  : "bg-white/10 text-white hover:bg-white/20"
+                  ? "bg-gradient-to-r from-yellow-400 to-yellow-500 text-[#2d4a7c] shadow-lg shadow-yellow-500/30"
+                  : "bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm border border-white/20"
               )}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.5 + tabIndex * 0.1 }}
+              viewport={{ once: true }}
               data-testid={`tab-${tab.id}`}
             >
-              {tab.label}
-            </button>
+              {activeTab === tab.id && (
+                <motion.div
+                  className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-yellow-500"
+                  layoutId="activeTab"
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                />
+              )}
+              <span className="relative z-10 flex items-center gap-2">
+                {tab.label}
+                {activeTab === tab.id && (
+                  <motion.span
+                    initial={{ scale: 0, rotate: -180 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: "spring", duration: 0.5 }}
+                    className="w-2 h-2 bg-[#2d4a7c] rounded-full"
+                  />
+                )}
+              </span>
+            </motion.button>
           ))}
         </motion.div>
 
@@ -236,28 +259,53 @@ export function CRMShowcase() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ y: -8 }}
+                whileHover={{ y: -8, scale: 1.02 }}
                 data-testid={`feature-card-${index}`}
               >
+                {/* Gradient overlay on hover */}
+                <motion.div
+                  className={cn(
+                    "absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity duration-500",
+                    feature.color
+                  )}
+                  initial={false}
+                />
+
+                {/* Animated corner decoration */}
+                <motion.div
+                  className="absolute top-0 right-0 w-20 h-20 bg-white/5 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  initial={false}
+                />
+
                 {/* Icon */}
-                <div className="relative z-10 mb-4">
+                <motion.div 
+                  className="relative z-10 mb-4"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
                   <div className={cn(
-                    "w-14 h-14 rounded-xl flex items-center justify-center",
+                    "w-14 h-14 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow duration-300",
                     feature.bgColor
                   )}>
                     <IconComponent className="w-7 h-7 text-white" />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Content */}
                 <div className="relative z-10">
-                  <h3 className="text-lg font-bold text-white mb-2">
+                  <h3 className="text-lg font-bold text-white mb-3 group-hover:text-white/90 transition-colors duration-300">
                     {feature.title}
                   </h3>
-                  <p className="text-sm text-white/70 leading-relaxed">
+                  <p className="text-sm text-white/70 leading-relaxed group-hover:text-white/80 transition-colors duration-300">
                     {feature.description}
                   </p>
                 </div>
+
+                {/* Bottom indicator dot */}
+                <motion.div
+                  className={cn("absolute bottom-4 left-4 w-2 h-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300", feature.bgColor)}
+                  initial={false}
+                />
               </motion.div>
             );
           })}
