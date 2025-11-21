@@ -4,7 +4,6 @@ import { useTranslation } from "@/hooks/useTranslation";
 import { SEOHead } from "@/components/SEOHead";
 import {
   Hero,
-  ProblemSolution,
   ServicesGrid,
   CRMShowcase,
   PortfolioPreview,
@@ -33,9 +32,6 @@ export default function Home() {
       >
         {/* Hero Section */}
         <Hero />
-        
-        {/* Problem Solution Section */}
-        <ProblemSolution />
         
         {/* Services Grid */}
         <ServicesGrid />
